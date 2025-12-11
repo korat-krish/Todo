@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Todo App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="circle1"></div>
+<div class="circle2"></div>
+
+<div class="main-card">
+
+    <div class="title">✨ Premium Todo Manager</div>
+
+    <!-- FORM (No duplicate variable) -->
+    <form action="<%= editTodo ? '/update/' + editTodo.id : '/' %>" method="post">
+
+        <div class="mb-3">
+            <select name="category" class="form-select form-select-lg" required>
+                <option value="">Select Category</option>
+
+                <option value="Work" <%= editTodo && editTodo.category === "Work" ? "selected" : "" %>>Work</option>
+                <option value="Personal" <%= editTodo && editTodo.category === "Personal" ? "selected" : "" %>>Personal</option>
+                <option value="Shopping" <%= editTodo && editTodo.category === "Shopping" ? "selected" : "" %>>Shopping</option>
+                <option value="Study" <%= editTodo && editTodo.category === "Study" ? "selected" : "" %>>Study</option>
+            </select>
+        </div>
+
+        <div class="input-group mb-4">
+            <input type="text"
+                   name="todo"
+                   class="form-control form-control-lg"
+                   placeholder="Enter your task..."
+                   value="<%= editTodo ? editTodo.todo : '' %>"
+                   required>
+
+            <button class="btn btn-add">
+                <%= editTodo ? "Update" : "Add" %>
+            </button>
+        </div>
+    </form>
+
+    <h4 class="text-white mb-3">Your Todos</h4>
+
+    <% if (data.length === 0) { %>
+        <p class="text-light opacity-75 text-center">No tasks added yet.</p>
+    <% } %>
+
+    <% data.forEach(t => { %>
+        <div class="todo-item">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="fs-5 fw-semibold"><%= t.todo %></div>
+                    <div class="text-light small opacity-75"><%= t.time %></div>
+                    <span class="badge bg-info text-dark mt-2"><%= t.category %></span>
+                </div>
+
+                <div>
+                    <a href="/edit/<%= t.id %>" class="action-btn text-warning">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                    <a href="/delete/<%= t.id %>" class="action-btn text-danger">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    <% }) %>
+
+</div>
+
+</body>
+</html>

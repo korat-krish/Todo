@@ -1,0 +1,115 @@
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1c1c28, #3b2667, #5d4cff);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .circle1, .circle2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .circle1 {
+            width: 380px;
+            height: 380px;
+            background: #ff6bcb;
+            top: -120px;
+            left: -100px;
+        }
+
+        .circle2 {
+            width: 450px;
+            height: 450px;
+            background: #6b9bff;
+            bottom: -150px;
+            right: -100px;
+        }
+
+        .main-card {
+            width: 600px;
+            background: rgba(255,255,255,0.15);
+            padding: 35px;
+            border-radius: 28px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+            backdrop-filter: blur(25px);
+            position: relative;
+            z-index: 5;
+            animation: fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .title {
+            font-size: 35px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .input-group input, 
+        .input-group select {
+            border-radius: 16px;
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: #fff;
+            padding: 14px;
+        }
+
+        .input-group input::placeholder {
+            color: #dcdcdc;
+        }
+
+        .btn-add {
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ffba53, #ff914d);
+            border: none;
+            padding: 0 25px;
+            font-weight: 600;
+        }
+
+        .todo-item {
+            background: rgba(255,255,255,0.12);
+            padding: 16px 20px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.10);
+            transition: 0.25s ease;
+        }
+
+        .todo-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.20);
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 12px;
+        }
+
+        .action-btn {
+            font-size: 18px;
+            margin-left: 12px;
+            transition: 0.2s ease;
+        }
+
+        .action-btn:hover {
+            opacity: 0.7;
+        }
